@@ -1,0 +1,285 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding se element ki width na badhe isliye */
+}
+
+body{
+  font-family: "Outfit", sans-serif;
+}
+
+body, html{
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Header Section */
+header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 60px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  z-index: 1000;
+}
+
+.navbar ul{
+  display: flex;
+  list-style: none;
+}
+
+.navbar ul li a{
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  font-weight: 400;
+  margin: 0 20px;
+  transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #ffea2f;
+}
+
+.actionbtn{
+  color: white;
+  background-color: rgba(65, 65, 65, 0);
+  padding: 12px 30px;
+  outline: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  border: 1px solid #ffea2f;
+  transition: 0.3s;
+}
+
+.burger-menu{
+  display: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.actionbtn:hover{
+  transform: scale(1.04);
+  background-color: #ffea2f;
+  border: 1px solid black;
+  color: black;
+}
+
+/* Hero Section */
+.hero{
+  background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  position: relative;
+}
+
+.overlay{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Image zyada dark na ho isliye 0.5 kiya */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Content pure screen par balanced spread hoga */
+  padding: 180px 20px 40px 20px; 
+}
+
+.hero-title {
+  color: white;
+  text-align: center;
+  font-size: 65px;
+  font-weight: 700;
+}
+
+.typewriter {
+  color: #ffea2f; 
+  overflow: hidden; 
+  white-space: nowrap; 
+  border-right: 4px solid #ffea28;
+  width: 0; 
+  display: inline-block;
+  vertical-align: bottom;
+  margin-left: 1px; 
+  margin-right: 1px; 
+  animation: 
+    multi-typing 6s steps(20) infinite, 
+    blink-caret 0.75s step-end infinite;
+}
+
+.typewriter::after {
+  content: "Own"; 
+  animation: change-text 6s infinite;
+}
+
+@keyframes change-text {
+  0%, 45% { content: "Own"; }
+  55%, 100% { content: "Apna"; }
+}
+
+@keyframes multi-typing {
+  0%, 10%, 100% { width: 0; }        
+  30%, 40% { width: 2.2em; }         
+  45% { width: 0; }                  
+  75%, 90% { width: 2.5em; }         
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #ffea28; }
+}
+
+.hero-desc {
+  color: white;
+  text-align: center;
+  max-width: 800px;
+  margin: 20px auto 0 auto;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.btn-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.viewbtn{
+  padding: 15px 35px;
+  outline: none;
+  border-radius: 25px;
+  border: none;
+  background-color: #ffea2f;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.viewbtn a{
+  text-decoration: none;
+  font-weight: 700;
+  color: black;
+}
+
+.viewbtn:hover{
+  transform: scale(1.09);
+}
+
+.status{
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 1200px;
+  margin: 50px auto 0 auto;
+}
+
+.status p {
+  color: white;
+  font-size: 16px;
+}
+
+.status i{
+  color: #ffea2f; /* Icons ko yellow kiya taaki highlight hon */
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* ===================================================
+   MOBILE & TABLET RESPONSIVE CODE (Media Queries)
+   =================================================== */
+
+@media only screen and (max-width: 768px) {
+  
+  header {
+    padding: 10px 20px;
+  }
+
+  .logo img {
+    height: 80px; /* Mobile par logo thoda chhota */
+  }
+
+  /* Mobile par simple navigation chhipane ke liye */
+  .navbar, .actionbtn {
+    display: none;
+  }
+
+  /* Mobile par burger menu dikhane ke liye */
+  .burger-menu {
+    display: block;
+  }
+
+  /* TARGET MOBILE BACKGROUND IMAGE */
+  .hero {
+    background-image: url('hero bg.jpeg'); /* Quotes me space ke sath safe path */
+    background-position: center;
+  }
+
+  .overlay {
+    padding: 120px 15px 30px 15px;
+  }
+
+  .hero-title { 
+    font-size: 30px; /* Thoda aur adjust kiya taaki text na kate */
+    min-height: 80px;
+  }
+
+  /* Mobile par naya typewriter animation override */
+  .typewriter {
+    border-right: 3px solid #ffea28;
+    /* Yahan desktop animation ko mobile ke naye keyframes se badal diya */
+    animation: 
+      multi-typing-mobile 6s steps(20) infinite, 
+      blink-caret 0.75s step-end infinite;
+  }
+
+  /* Mobile ke hisab se content change */
+  .typewriter::after {
+    content: "Own"; 
+    animation: change-text-mobile 6s infinite;
+  }
+
+  @keyframes change-text-mobile {
+    0%, 45% { content: "Own"; }
+    55%, 100% { content: "Apna"; }
+  }
+
+  /* Mobile screen ke liye perfect width calculation */
+  @keyframes multi-typing-mobile {
+    0%, 10%, 100% { width: 0; }
+    30%, 40% { width: 2.4em; } /* 'Own' poora dikhane ke liye perfect em width */
+    45% { width: 0; }
+    75%, 90% { width: 2.6em; } /* 'Apna' poora dikhane ke liye perfect em width */
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    padding: 0 10px;
+    margin-top: 15px;
+  }
+
+  .viewbtn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  /* Status box line se hatkar 2 columns grid ban jayega mobile par */
+  .status {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+    padding: 0 10px;
+    text-align: left;
+  }
+
+  .status p {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+  }
+}
